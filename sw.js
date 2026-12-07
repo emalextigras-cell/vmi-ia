@@ -1,4 +1,6 @@
-const CACHE_NAME = 'vmi-purevent-v13-modular-baseline-14';
+const CACHE_NAME = 'vmi-ia-v13-cache-15';
+const CACHE_PREFIX = 'vmi-ia-';
+const LEGACY_CACHE_NAME = 'vmi-purevent-v13-modular-baseline-14';
 const APP_SHELL = [
   './',
   './index.html',
@@ -25,7 +27,9 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key =>
+        (key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME) || key === LEGACY_CACHE_NAME
+      ).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
