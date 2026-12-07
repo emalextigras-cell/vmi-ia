@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vmi-ia-v13-cache-15';
+const CACHE_NAME = 'vmi-ia-v13-cache-16';
 const CACHE_PREFIX = 'vmi-ia-';
 const LEGACY_CACHE_NAME = 'vmi-purevent-v13-modular-baseline-14';
 const APP_SHELL = [
@@ -16,6 +16,7 @@ const APP_SHELL = [
   './js/modules/dataio.js',
   './js/modules/date-utils.js',
   './js/modules/bluetooth-protocol.js',
+  './js/modules/gatt-connection.mjs',
   './js/modules/psychrometry.js',
   './js/modules/chart-renderer.js'
 ];
