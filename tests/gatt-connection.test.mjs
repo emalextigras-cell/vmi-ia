@@ -43,8 +43,7 @@ test('une connexion GATT résolue après expiration est refermée', async () => 
   fireTimeout();
   await assert.rejects(pending, error => error.name === 'TimeoutError');
   resolveConnection();
-  await Promise.resolve();
-  await Promise.resolve();
+  await new Promise(resolve => setImmediate(resolve));
   assert.equal(device.gatt.connected, false);
   assert.equal(disconnects, 1);
 });
