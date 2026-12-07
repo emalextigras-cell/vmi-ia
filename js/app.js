@@ -259,7 +259,7 @@ async function connectCharacteristics(server,attempt,setStage){
  chC=command;chT=telemetry;
  return true;
 }
-async function connectDevice(targetDevice,initial=false,lockHeld=false){
+async function connectDevice(targetDevice,initial=false,lockHeld=false,isReconnect=false){
  if(!targetDevice||!targetDevice.gatt)throw new Error('Appareil Bluetooth invalide.');
  if(!lockHeld){if(connectionRequestPending)return false;connectionRequestPending=true}
  const attempt=++connectionGeneration;
@@ -282,7 +282,7 @@ async function connectDevice(targetDevice,initial=false,lockHeld=false){
   return true;
  }catch(e){
   if(attempt===connectionGeneration){
-   connectionGeneration++;manualDisconnect=true;clearTimeout(reconnectTimer);cleanupConnection();
+   connectionGeneration++;manualDisconnect=!isReconnect;clearTimeout(reconnectTimer);cleanupConnection();
    targetDevice.removeEventListener('gattserverdisconnected',onDisconnect);
    if(targetDevice.gatt.connected){try{targetDevice.gatt.disconnect()}catch(closeError){log('Échec de fermeture GATT : '+(closeError.message||closeError))}}
    showError(e);setStatus('Connexion impossible.');
@@ -303,7 +303,7 @@ async function connectBLE(){
 }
 async function reconnect(){
  if(manualDisconnect||!dev||connectionRequestPending)return;
- try{await connectDevice(dev)}
+ try{await connectDevice(dev,false,false,true)}
  catch(e){log('Reconnexion échouée : '+e.message);clearTimeout(reconnectTimer);reconnectTimer=setTimeout(reconnect,7000)}
 }
 $('conn').onclick=connectBLE;
