@@ -48,3 +48,11 @@ test('une connexion GATT résolue après expiration est refermée', async () => 
   assert.equal(device.gatt.connected, false);
   assert.equal(disconnects, 1);
 });
+test('l’application utilise le watchdog après le sélecteur Web Bluetooth', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const source = await readFile(new URL('../js/app.js', import.meta.url), 'utf8');
+  assert.ok(source.includes("import { runGattConnectionWithTimeout } from './modules/gatt-connection.mjs'"));
+  assert.ok(source.includes('runGattConnectionWithTimeout({'));
+  assert.ok(source.includes("navigator.bluetooth.requestDevice("));
+  assert.ok(source.includes("setStage('service.command')"));
+});
